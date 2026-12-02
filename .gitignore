@@ -1,0 +1,9 @@
+*.dSYM/
+*.o
+tftp
+tftp-TESTING
+test/
+.DS_Store
+.AppleDouble
+.LSOverride
+._*

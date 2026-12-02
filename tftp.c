@@ -41,18 +41,36 @@
 
 #define USAGE_LONG "A VERY USEFUL HELP MESSAGE"
 
+#define RRQ 1
+#define WRQ 2
+#define DATA 3
+#define ACK 4
+#define ERROR 5
+
 char *g_argv = NULL;
 int main (int argc, char **argv) {
 
 	g_argv = argv[0];
 	int opt = 0;
 	bool h_used = false;
-	while((opt = getopt(argc, argv, "h")) != -1) {
+	bool p_used = false;
+	bool g_used = false;
+	while((opt = getopt(argc, argv, "hgp")) != -1) {
 		switch(opt) {
 		case 'h':
 
 			h_used = true;
 
+			break;
+		case 'g':
+
+			g_used = true;
+			
+			break;
+		case 'p':
+
+			p_used = true;
+			
 			break;
 		default:
 
@@ -63,8 +81,19 @@ int main (int argc, char **argv) {
 		}
 	}
 
-	if(h_used) {
+	if(g_used && (!p_used && !h_used)) {
+		printf("-g used\n");
+		return 0;
+	}
+
+	if(p_used && (!g_used && !h_used)) {
+		printf("-p used\n");
+		return 0;
+	}
+	
+	if(h_used && (!g_used && !p_used)) {
 		printf("help used\n");
+		return 0;
 	}
 
 	return 0;
